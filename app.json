@@ -1,0 +1,85 @@
+{
+  "name": "AxiomRobot",
+  "description": "Axiom group manager bot (rich messages, premium emoji, worker dyno)",
+  "stack": "heroku-24",
+  "buildpacks": [
+    {
+      "url": "heroku-community/apt"
+    },
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "env": {
+    "TOKEN": {
+      "description": "Bot token from @BotFather.",
+      "required": true
+    },
+    "API_ID": {
+      "description": "Number from my.telegram.org.",
+      "required": true
+    },
+    "API_HASH": {
+      "description": "Hash from my.telegram.org.",
+      "required": true
+    },
+    "DB_URL": {
+      "description": "MongoDB connection string (Atlas free works).",
+      "required": true
+    },
+    "OWNER_ID": {
+      "description": "YOUR numeric Telegram ID. Owner, developer and support rights follow this.",
+      "required": true
+    },
+    "SUDO_USERS": {
+      "description": "Sudo user IDs separated by spaces or commas. Your own ID is added automatically.",
+      "required": true
+    },
+    "GROQ_API_KEY": {
+      "description": "Chatbot and AI key. Give ONE of: this, GEMINI_API_KEY, or CF_ACCOUNT_ID + CF_API_TOKEN.",
+      "required": false
+    },
+    "GEMINI_API_KEY": {
+      "description": "Chatbot and AI key (Google Gemini). Optional if another AI key is set.",
+      "required": false
+    },
+    "CF_ACCOUNT_ID": {
+      "description": "Cloudflare Workers AI account ID. Optional if another AI key is set.",
+      "required": false
+    },
+    "CF_API_TOKEN": {
+      "description": "Cloudflare Workers AI token. Optional if another AI key is set.",
+      "required": false
+    },
+    "MUSIC_BOT_USERNAME": {
+      "description": "Username of your music bot. The Axiom Music buttons open it.",
+      "required": false
+    },
+    "BOT_USERNAME": {
+      "description": "Your bot username with @.",
+      "required": false
+    },
+    "USER_STRING": {
+      "description": "Pyrogram session string of an assistant account. Only for voice chat music.",
+      "required": false
+    },
+    "SUPPORT_CHAT": {
+      "description": "Support chat username without @.",
+      "required": false
+    },
+    "UPDATE_CHANNEL": {
+      "description": "Update channel username without @.",
+      "required": false
+    },
+    "LOG_GROUP_ID": {
+      "description": "Chat ID where the bot sends logs.",
+      "required": false,
+      "value": "0"
+    }
+  },
+  "formation": {
+    "worker": {
+      "quantity": 1
+    }
+  }
+}
